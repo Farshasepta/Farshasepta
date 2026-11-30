@@ -47,7 +47,7 @@ export const PROJECTS = [
       "An educational board game teaching kids about healthy eating through fun gameplay.",
     image: "/portfolio-assets/hwf.svg",
     imageFit: "cover",
-    href: "https://healthy-with-fruit-six.vercel.app/",
+    href: "https://hwf.farshasepta.tech/",
   },
 ];
 

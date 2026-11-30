@@ -181,6 +181,14 @@ import CrudLoginLink from "../crud/CrudLoginLink";
 
 ## Deploy
 
+Proyek ini sudah live di Vercel:
+
+| Lingkungan | URL | Project Vercel |
+|---|---|---|
+| Produksi | <https://farshasepta.tech> (redirect dari `www`) | project portfolio |
+| Preview | <https://farshasepta.vercel.app> | idem |
+| Proyek HWF | <https://hwf.farshasepta.tech> | project Healthy With Fruit |
+
 Karena ini proyek Vite, hosting perlu menjalankan proses build (tidak bisa sekadar
 mengunggah file mentah):
 
@@ -188,6 +196,11 @@ mengunggah file mentah):
 |---|---|---|
 | Vercel / Netlify | `npm run build` | `dist` |
 | GitHub Pages | `npm run build` | `dist` (perlu `base` di `vite.config.js` jika di subpath) |
+
+`vercel.json` menambahkan header keamanan (`X-Content-Type-Options`, `X-Frame-Options`,
+`Referrer-Policy`, `Permissions-Policy`) dan cache imutabel untuk folder `assets/`.
+HSTS sudah dikirim otomatis oleh Vercel. Karena repo terhubung ke Vercel, setiap push
+ke `main` langsung memicu deploy.
 
 ---
 
