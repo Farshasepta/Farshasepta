@@ -4,7 +4,11 @@ Website portofolio pribadi untuk **Farsha**, seorang *Designer & Front-End Devel
 Situs ini menampilkan profil, proyek pilihan, keahlian, dan kontak dalam satu halaman
 (*single page*) dengan navigasi anchor, mode terang/gelap, dan animasi saat digulir.
 
-Dibangun dengan **React + Vite** dan **Tailwind CSS v4**.
+Dibangun dengan **HTML, vanilla CSS, dan JavaScript**.
+
+> **Dokumen terkait:**
+> [`DOKUMENTASI.md`](./DOKUMENTASI.md) — dokumentasi proyek (tujuan, teknologi, fitur, screenshot)
+> [`PRESENTASI.md`](./PRESENTASI.md) — catatan presentasi ujian praktek
 
 ---
 
@@ -16,7 +20,7 @@ Satu halaman portofolio dengan bagian-bagian berikut:
 |---|---|
 | **Hero** | Nama brand, tagline, tombol "View My Work", foto profil, dan indikator Scroll beranimasi |
 | **Stats** | Empat kartu statistik (jumlah proyek, spesialisasi, tahun sekolah, dsb.) dengan animasi angka |
-| **Work / Projects** | Kartu proyek: FinSmart, Ihyaul Qur'an, Healthy With Fruit! — masing-masing punya gambar, tag, dan link |
+| **Work / Projects** | Kartu proyek: FinSmart, Ihyaul Qur'an, Event Planner, Healthy With Fruit! — masing-masing punya gambar, tag, dan link |
 | **Skills / Capabilities** | Empat keahlian utama beserta ikon dan deskripsi |
 | **About** | Penjelasan singkat tentang Farsha + tombol GitHub dan LinkedIn |
 | **Contact** | Ajakan kontak dengan tombol email, LinkedIn, dan GitHub |
@@ -32,84 +36,44 @@ Fitur yang sudah berjalan:
   sesuai bagian yang sedang dilihat.
 - **Animasi** — kartu muncul bertahap saat masuk layar, angka statistik menghitung naik,
   dan indikator Scroll bergerak naik-turun.
+- **Aksesibilitas** — `aria-expanded` dinamis pada tombol menu, tutup menu dengan Escape,
+  `alt` pada gambar, dan `rel="noreferrer"` pada tautan eksternal.
 
 ---
 
 ## Teknologi
 
-- [React 19](https://react.dev/) — antarmuka berbasis komponen
-- [Vite 7](https://vite.dev/) — dev server dan build
-- [Tailwind CSS v4](https://tailwindcss.com/) — seluruh styling lewat utility class
+- [HTML 5](https://developer.mozilla.org/en-US/docs/Web/HTML) — struktur satu halaman (`index.html`)
+- [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) — styling vanilla dengan CSS variable (`styles.css`)
+- [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) — interaksi vanilla (`script.js`)
 - Google Fonts — **Space Grotesk** (judul) dan **Archivo** (isi)
 
 ---
 
 ## Langkah-langkah menjalankan proyek
 
-### 1. Prasyarat
+Karena ini situs statis, tidak perlu instal dependensi.
 
-Pastikan sudah terpasang:
+### 1. Buka langsung
 
-- **Node.js** versi 20 atau lebih baru — cek dengan `node -v`
-- **npm** (ikut terpasang bersama Node.js) — cek dengan `npm -v`
+Buka file `index.html` di browser.
 
-Kalau `node -v` atau `npm -v` memunculkan pesan "not recognized", instal Node.js dulu
-dari <https://nodejs.org> (pilih versi LTS), lalu buka ulang terminal.
+### 2. Atau jalankan server statis (opsional)
 
-### 2. Masuk ke folder proyek
-
-```bash
-cd portfolio-website
-```
-
-### 3. Instal dependensi
+Untuk pengalaman yang lebih mirip hosting (path absolut `/portfolio-assets/...`), jalankan
+server statis sederhana dari folder proyek, misalnya:
 
 ```bash
-npm install
+npx serve .
 ```
 
-Langkah ini mengunduh React, Vite, dan Tailwind ke folder `node_modules`. Cukup dilakukan
-sekali, atau setiap kali `package.json` berubah.
-
-> **Catatan untuk pengguna Windows di mesin ini:** npm global di-set `omit=dev`, sehingga
-> `npm install` biasa tidak memasang paket pengembangan (Vite/Tailwind). Kalau
-> `npm run dev` gagal karena Vite tidak ditemukan, jalankan:
->
-> ```powershell
-> $env:NODE_ENV="development"; npm install --include=dev
-> ```
-
-### 4. Jalankan mode pengembangan
+atau:
 
 ```bash
-npm run dev
+python -m http.server 8000
 ```
 
-Terminal akan menampilkan alamat seperti:
-
-```
-➜  Local:   http://localhost:5173/
-```
-
-Buka alamat itu di browser. Setiap perubahan file di `src/` langsung terlihat tanpa
-perlu reload manual. Hentikan server dengan `Ctrl + C`.
-
-### 5. Build untuk produksi
-
-```bash
-npm run build
-```
-
-Perintah ini menghasilkan folder **`dist/`** berisi file HTML, CSS, dan JavaScript yang
-sudah dioptimalkan dan siap diunggah ke hosting.
-
-### 6. Pratinjau hasil build (opsional)
-
-```bash
-npm run preview
-```
-
-Menjalankan hasil `dist/` secara lokal untuk memastikan semuanya benar sebelum deploy.
+Lalu buka alamat yang ditampilkan di browser.
 
 ---
 
@@ -117,65 +81,26 @@ Menjalankan hasil `dist/` secara lokal untuk memastikan semuanya benar sebelum d
 
 ```
 portfolio-website/
-├── index.html              # Entry HTML: font, meta, skrip anti-kedip tema
-├── package.json            # Dependensi dan script (dev / build / preview)
-├── vite.config.js          # Konfigurasi Vite + React + Tailwind
-├── public/
-│   └── portfolio-assets/   # Gambar proyek dan foto profil
-└── src/
-    ├── main.jsx            # Titik masuk React
-    ├── App.jsx             # Menyusun urutan semua bagian
-    ├── index.css           # Token warna, keyframes, dan base style Tailwind
-    ├── data/site.js        # SEMUA konten: nav, statistik, proyek, skill, sosial media
-    ├── components/         # Header, Hero, Stats, Projects, Skills, About, Contact, Footer
-    │   └── ui/             # Komponen dasar: Button, GlassCard, Eyebrow, Tag, Reveal
-    ├── hooks/              # useTheme, useScrollState, useReveal, useCountUp
-    ├── lib/                # Ikon SVG dan util scroll
-    └── crud/               # Modul login CRUD (tidak dipakai di halaman utama)
+├── index.html              # Halaman utama (seluruh konten)
+├── styles.css              # Styling vanilla CSS
+├── script.js               # Interaksi: tema, menu, scroll, reveal, count-up
+├── vercel.json             # Header keamanan & cache (deploy Vercel)
+├── README.md               # Panduan ini
+├── PRESENTASI.md           # Catatan presentasi ujian
+├── DOKUMENTASI.md          # Dokumentasi pengumpulan proyek
+├── docs/
+│   └── screenshots/        # 12 screenshot hasil proyek
+└── portfolio-assets/       # Gambar proyek dan foto profil
 ```
 
 ---
 
 ## Cara mengubah isi website
 
-Hampir semua teks dan tautan ada di **`src/data/site.js`** — tidak perlu menyentuh
-komponen:
-
-- `PROJECTS` — tambah/ubah kartu proyek (judul, gambar, tag, deskripsi, link)
-- `STATS` — angka statistik
-- `SKILLS` — daftar keahlian
-- `SOCIALS` — email, GitHub, LinkedIn
-- `NAV_LINKS` — menu navigasi
-
-Untuk mengganti gambar, taruh file di `public/portfolio-assets/` lalu rujuk dengan
-path `/portfolio-assets/nama-file.jpg`. Teks profil di bagian Hero dan About ada di
-`src/components/Hero.jsx` dan `src/components/About.jsx`.
-
-### Mengubah warna dan font
-
-Semua warna didefinisikan sebagai CSS variable di `src/index.css` (blok `:root` untuk
-mode terang dan `.dark` untuk mode gelap). Ubah nilainya di sana, dan seluruh situs
-ikut berubah.
-
----
-
-## Modul login CRUD
-
-Fitur login CRUD sudah **dikeluarkan dari halaman utama** dan disimpan sebagai modul
-mandiri di `src/crud/`:
-
-- `config.js` — berisi URL dan label
-- `CrudLoginLink.jsx` — komponen tautan dengan tiga varian tampilan: `nav`, `mobile`, `button`
-
-Modul ini tidak diimpor di mana pun, jadi tidak ikut ke build. Untuk menampilkannya lagi,
-impor komponennya di tempat yang diinginkan, misalnya di `src/components/Header.jsx`:
-
-```jsx
-import CrudLoginLink from "../crud/CrudLoginLink";
-
-// di dalam <nav>
-<CrudLoginLink variant="nav" />
-```
+- **Teks, link, proyek, statistik, skill** — edit langsung di `index.html`.
+- **Warna/tema** — ubah CSS variable di `styles.css` (blok `:root` untuk mode terang dan `.dark` untuk mode gelap).
+- **Interaksi** — ubah `script.js`.
+- **Gambar** — taruh file di `portfolio-assets/` lalu rujuk dengan path `/portfolio-assets/nama-file.jpg`.
 
 ---
 
@@ -189,18 +114,9 @@ Proyek ini sudah live di Vercel:
 | Preview | <https://farshasepta.vercel.app> | idem |
 | Proyek HWF | <https://hwf.farshasepta.tech> | project Healthy With Fruit |
 
-Karena ini proyek Vite, hosting perlu menjalankan proses build (tidak bisa sekadar
-mengunggah file mentah):
-
-| Hosting | Build command | Publish directory |
-|---|---|---|
-| Vercel / Netlify | `npm run build` | `dist` |
-| GitHub Pages | `npm run build` | `dist` (perlu `base` di `vite.config.js` jika di subpath) |
-
+Karena ini situs statis, deploy cukup mengunggah file proyek.
 `vercel.json` menambahkan header keamanan (`X-Content-Type-Options`, `X-Frame-Options`,
-`Referrer-Policy`, `Permissions-Policy`) dan cache imutabel untuk folder `assets/`.
-HSTS sudah dikirim otomatis oleh Vercel. Karena repo terhubung ke Vercel, setiap push
-ke `main` langsung memicu deploy.
+`Referrer-Policy`, `Permissions-Policy`).
 
 ---
 

@@ -16,7 +16,7 @@
     <meta property="og:title" content="Farsha | Portfolio" />
     <meta
       property="og:description"
-      content="Farsha — Designer &amp; Front-End Developer. Selected projects in web apps, landing pages, and interactive experiences."
+      content="Farsha - Designer &amp; Front-End Developer. Selected projects in web apps, landing pages, and interactive experiences."
     />
     <meta property="og:image" content="https://farshasepta.tech/portfolio-assets/event-planner.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
     <meta name="twitter:title" content="Farsha | Portfolio" />
     <meta
       name="twitter:description"
-      content="Farsha — Designer &amp; Front-End Developer. Selected projects in web apps, landing pages, and interactive experiences."
+      content="Farsha - Designer &amp; Front-End Developer. Selected projects in web apps, landing pages, and interactive experiences."
     />
     <meta name="twitter:image" content="https://farshasepta.tech/portfolio-assets/event-planner.jpg" />
 
@@ -36,6 +36,7 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./styles.css" />
 
     <script>
       (function () {
@@ -48,7 +49,323 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- Header -->
+    <header id="site-header" class="site-header">
+      <div id="header-inner" class="header-inner">
+        <a href="#home" class="brand">Farsha</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#work" data-nav-link class="nav-link">
+            Work
+            <span data-nav-line class="nav-line" aria-hidden="true"></span>
+          </a>
+          <a href="#skills" data-nav-link class="nav-link">
+            Skills
+            <span data-nav-line class="nav-line" aria-hidden="true"></span>
+          </a>
+          <a href="#about" data-nav-link class="nav-link">
+            About
+            <span data-nav-line class="nav-line" aria-hidden="true"></span>
+          </a>
+          <a href="#contact" data-nav-link class="nav-link">
+            Contact
+            <span data-nav-line class="nav-line" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="icon-btn theme-toggle"
+            aria-label="Switch to dark mode"
+          >
+            <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="menu-open"
+            type="button"
+            class="icon-btn menu-open"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile nav -->
+    <div id="mobile-overlay" class="mobile-overlay" aria-hidden="true"></div>
+    <nav id="mobile-nav" class="mobile-nav" aria-hidden="true">
+      <a href="#work" data-nav tabindex="-1">Work</a>
+      <a href="#skills" data-nav tabindex="-1">Skills</a>
+      <a href="#about" data-nav tabindex="-1">About</a>
+      <a href="#contact" data-nav tabindex="-1">Contact</a>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-blob blob-1"></div>
+          <div class="hero-blob blob-2"></div>
+          <div class="hero-blob blob-3"></div>
+          <div class="hero-grid"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-copy">
+            <h1>I build digital products with purpose and precision.</h1>
+            <p class="hero-lead">
+              Crafting clean web interfaces, product pages, and polished user experiences, from concept to code.
+            </p>
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-primary">
+                View My Work
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="/portfolio-assets/profile.jpg"
+              alt="Farsha"
+              class="hero-photo"
+            />
+          </div>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span>Scroll</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section id="stats" class="stats">
+        <article class="glass-card lift-sm stat-card">
+          <strong class="stat-number" data-count-target="12" data-count-from="0" data-count-suffix="+">12+</strong>
+          <span class="stat-label">Projects completed</span>
+        </article>
+        <article class="glass-card lift-sm stat-card">
+          <strong class="stat-number" data-count-target="4" data-count-from="0">4</strong>
+          <span class="stat-label">Core specialties</span>
+        </article>
+        <article class="glass-card lift-sm stat-card">
+          <strong class="stat-number" data-count-target="2027" data-count-from="2024" data-count-prefix="2024-">2024-2027</strong>
+          <span class="stat-label">SMK student</span>
+        </article>
+        <article class="glass-card lift-sm stat-card">
+          <strong class="stat-number" data-count-target="100" data-count-from="0" data-count-suffix="%">100%</strong>
+          <span class="stat-label">Pixel-perfect</span>
+        </article>
+      </section>
+
+      <!-- Projects -->
+      <section id="work" class="projects">
+        <div class="section-heading reveal" data-reveal>
+          <h2>Recent projects</h2>
+          <p class="section-subtitle">A curated selection of recent work across web apps, landing pages, and portfolios.</p>
+        </div>
+
+        <div class="projects-grid">
+          <div class="reveal" data-reveal>
+            <article class="glass-card lift-md project-card">
+              <div class="project-media">
+                <img src="/portfolio-assets/finsmart.svg" alt="FinSmart" loading="lazy" class="img-contain" />
+              </div>
+              <div class="project-body">
+                <span class="tag">Web App</span>
+                <h3>FinSmart</h3>
+                <p>A smart financial management application for personal finance tracking and analysis.</p>
+                <a href="https://finsmart-mu.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
+                  View Project
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" data-reveal>
+            <article class="glass-card lift-md project-card">
+              <div class="project-media">
+                <img src="/portfolio-assets/ihyaqu.jpg" alt="Ihyaul Qur'an" loading="lazy" class="img-cover" />
+              </div>
+              <div class="project-body">
+                <span class="tag">Landing Page</span>
+                <h3>Ihyaul Qur'an</h3>
+                <p>A simple web application for learning the Quran with clean, intuitive interface design.</p>
+                <a href="https://farshasepta.github.io/IhyaulQuran/" target="_blank" rel="noreferrer" class="project-link">
+                  View Project
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" data-reveal>
+            <article class="glass-card lift-md project-card">
+              <div class="project-media">
+                <img src="/portfolio-assets/event-planner.jpg" alt="Event Planner" loading="lazy" class="img-cover" />
+              </div>
+              <div class="project-body">
+                <span class="tag">Full-Stack App</span>
+                <h3>Event Planner</h3>
+                <p>An RSVP tool that gives every event one invite link and tallies going, maybe, and not going. Guests respond without an account.</p>
+                <a href="https://event-planner-olive-nine.vercel.app/" target="_blank" rel="noreferrer" class="project-link">
+                  View Project
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" data-reveal>
+            <article class="glass-card lift-md project-card">
+              <div class="project-media">
+                <img src="/portfolio-assets/hwf.svg" alt="Healthy With Fruit!" loading="lazy" class="img-cover" />
+              </div>
+              <div class="project-body">
+                <span class="tag">Game</span>
+                <h3>Healthy With Fruit!</h3>
+                <p>An educational board game teaching kids about healthy eating through fun gameplay.</p>
+                <a href="https://hwf.farshasepta.tech/" target="_blank" rel="noreferrer" class="project-link">
+                  View Project
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="skills">
+        <div class="skills-inner">
+          <div class="skills-copy reveal" data-reveal>
+            <h2>What I bring to the table</h2>
+            <p>I combine practical UI structure with front-end implementation so ideas move from concept to usable screens quickly.</p>
+          </div>
+
+          <div class="skills-grid reveal" data-reveal>
+            <article class="glass-card lift-sm skill-card">
+              <div class="skill-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <strong>Responsive Web Design</strong>
+              <p>Fluid layouts that adapt seamlessly across every device and screen size.</p>
+            </article>
+
+            <article class="glass-card lift-sm skill-card">
+              <div class="skill-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <strong>HTML, CSS &amp; JavaScript</strong>
+              <p>Clean, semantic markup with modern CSS and vanilla JS interactivity.</p>
+            </article>
+
+            <article class="glass-card lift-sm skill-card">
+              <div class="skill-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <strong>Product UI Layouts</strong>
+              <p>Structured, conversion-focused interfaces for SaaS and digital products.</p>
+            </article>
+
+            <article class="glass-card lift-sm skill-card">
+              <div class="skill-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </div>
+              <strong>Portfolio &amp; Brand Sites</strong>
+              <p>Distinctive personal and business sites that leave lasting impressions.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="about">
+        <div class="reveal" data-reveal>
+          <div class="glass-card lift-sm about-image">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80"
+              alt="Creative team workspace"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="about-copy reveal" data-reveal>
+          <h2>Turning ideas into polished, production-ready interfaces.</h2>
+          <p>
+            I'm Farsha, a designer and front-end developer passionate about crafting digital experiences that are both beautiful and functional. Currently studying at SMK, I focus on building clean, accessible web interfaces with modern tooling and best practices.
+          </p>
+          <p>
+            Every project I take on is an opportunity to push my skills further from responsive layouts to interactive UI components.
+          </p>
+          <div class="about-actions">
+            <a href="https://github.com/Farshasepta" target="_blank" rel="noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/muhammad-farsha-septa-b897083a5/" target="_blank" rel="noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="contact">
+        <div class="glass-card lift-sm contact-card">
+          <h2>Let&rsquo;s build something great together.</h2>
+          <p>I'm currently open to freelance opportunities and interesting projects.</p>
+          <div class="contact-actions">
+            <a href="mailto:farsha08septa@gmail.com" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              farsha08septa@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/muhammad-farsha-septa-b897083a5/" target="_blank" rel="noreferrer" class="btn btn-glass">LinkedIn</a>
+            <a href="https://github.com/Farshasepta" target="_blank" rel="noreferrer" class="btn btn-glass">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Farsha. All rights reserved.</span>
+      <a href="#home" class="back-to-top">
+        Back to top
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+      </a>
+    </footer>
+
+    <script src="./script.js"></script>
   </body>
 </html>
