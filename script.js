@@ -1,195 +1,195 @@
 // Theme
-const THEME_KEY = "portfolio-theme";
-const themeToggle = document.getElementById("theme-toggle");
-const sunIcon = document.getElementById("icon-sun");
-const moonIcon = document.getElementById("icon-moon");
+const KUNCI_TEMA = "portfolio-theme";
+const tombolTema = document.getElementById("tombol-tema");
+const ikonMatahari = document.getElementById("ikon-matahari");
+const ikonBulan = document.getElementById("ikon-bulan");
 
-function applyTheme(isDark) {
-  document.documentElement.classList.toggle("dark", isDark);
-  sunIcon.classList.toggle("hidden", isDark);
-  moonIcon.classList.toggle("hidden", !isDark);
-  themeToggle.setAttribute(
+function terapkanTema(temaGelap) {
+  document.documentElement.classList.toggle("dark", temaGelap);
+  ikonMatahari.classList.toggle("hidden", temaGelap);
+  ikonBulan.classList.toggle("hidden", !temaGelap);
+  tombolTema.setAttribute(
     "aria-label",
-    isDark ? "Switch to light mode" : "Switch to dark mode"
+    temaGelap ? "Switch to light mode" : "Switch to dark mode"
   );
 }
 
-function getInitialTheme() {
+function ambilTemaAwal() {
   try {
-    return localStorage.getItem(THEME_KEY) === "dark";
+    return localStorage.getItem(KUNCI_TEMA) === "dark";
   } catch {
     return false;
   }
 }
 
-let isDark = getInitialTheme();
-applyTheme(isDark);
+let temaGelap = ambilTemaAwal();
+terapkanTema(temaGelap);
 
-themeToggle.addEventListener("click", () => {
-  isDark = !isDark;
+tombolTema.addEventListener("click", () => {
+  temaGelap = !temaGelap;
   try {
-    localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    localStorage.setItem(KUNCI_TEMA, temaGelap ? "dark" : "light");
   } catch {}
-  applyTheme(isDark);
+  terapkanTema(temaGelap);
 });
 
 // Mobile menu
-const menuOpenBtn = document.getElementById("menu-open");
-const mobileNav = document.getElementById("mobile-nav");
-const mobileOverlay = document.getElementById("mobile-overlay");
-const mobileLinks = mobileNav.querySelectorAll("a[data-nav]");
+const tombolBukaMenu = document.getElementById("tombol-menu");
+const navigasiSeluler = document.getElementById("navigasi-seluler");
+const lapisanNavigasiSeluler = document.getElementById("lapisan-navigasi-seluler");
+const tautanSeluler = navigasiSeluler.querySelectorAll("a[data-tautan-seluler]");
 
-function openMenu() {
-  menuOpenBtn.setAttribute("aria-expanded", "true");
-  mobileNav.classList.add("open");
-  mobileNav.setAttribute("aria-hidden", "false");
-  mobileOverlay.classList.add("open");
+function bukaMenu() {
+  tombolBukaMenu.setAttribute("aria-expanded", "true");
+  navigasiSeluler.classList.add("open");
+  navigasiSeluler.setAttribute("aria-hidden", "false");
+  lapisanNavigasiSeluler.classList.add("open");
   document.body.style.overflow = "hidden";
-  mobileLinks.forEach((a) => (a.tabIndex = 0));
+  tautanSeluler.forEach((tautan) => (tautan.tabIndex = 0));
 }
 
-function closeMenu() {
-  menuOpenBtn.setAttribute("aria-expanded", "false");
-  mobileNav.classList.remove("open");
-  mobileNav.setAttribute("aria-hidden", "true");
-  mobileOverlay.classList.remove("open");
+function tutupMenu() {
+  tombolBukaMenu.setAttribute("aria-expanded", "false");
+  navigasiSeluler.classList.remove("open");
+  navigasiSeluler.setAttribute("aria-hidden", "true");
+  lapisanNavigasiSeluler.classList.remove("open");
   document.body.style.overflow = "";
-  mobileLinks.forEach((a) => (a.tabIndex = -1));
+  tautanSeluler.forEach((tautan) => (tautan.tabIndex = -1));
 }
 
-menuOpenBtn.addEventListener("click", openMenu);
-mobileOverlay.addEventListener("click", closeMenu);
+tombolBukaMenu.addEventListener("click", bukaMenu);
+lapisanNavigasiSeluler.addEventListener("click", tutupMenu);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menuOpenBtn.getAttribute("aria-expanded") === "true") {
-    closeMenu();
+  if (e.key === "Escape" && tombolBukaMenu.getAttribute("aria-expanded") === "true") {
+    tutupMenu();
   }
 });
 
 // Smooth scroll
-function smoothScrollTo(href, onDone) {
-  if (!href || !href.startsWith("#")) {
-    onDone?.();
+function gulirHalusKe(tautanTujuan, setelahSelesai) {
+  if (!tautanTujuan || !tautanTujuan.startsWith("#")) {
+    setelahSelesai?.();
     return;
   }
-  const target = document.getElementById(href.slice(1));
-  if (target) {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  const elemenTujuan = document.getElementById(tautanTujuan.slice(1));
+  if (elemenTujuan) {
+    const gerakanDikurangi = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    elemenTujuan.scrollIntoView({ behavior: gerakanDikurangi ? "auto" : "smooth", block: "start" });
   }
-  onDone?.();
+  setelahSelesai?.();
 }
 
 document.querySelectorAll('a[href^="#"]').forEach((a) => {
-  a.addEventListener("click", (e) => {
-    const href = a.getAttribute("href");
-    if (!href || href === "#") return;
-    const target = document.getElementById(href.slice(1));
-    if (!target) return;
-    e.preventDefault();
-    const inMobileNav = a.closest("#mobile-nav");
-    smoothScrollTo(href, inMobileNav ? closeMenu : undefined);
+  a.addEventListener("click", (peristiwa) => {
+    const tautanTujuan = a.getAttribute("href");
+    if (!tautanTujuan || tautanTujuan === "#") return;
+    const elemenTujuan = document.getElementById(tautanTujuan.slice(1));
+    if (!elemenTujuan) return;
+    peristiwa.preventDefault();
+    const dalamNavigasiSeluler = a.closest("#navigasi-seluler");
+    gulirHalusKe(tautanTujuan, dalamNavigasiSeluler ? tutupMenu : undefined);
   });
 });
 
 // Header scroll + active nav
-const header = document.getElementById("site-header");
-const navLinks = document.querySelectorAll("[data-nav-link]");
-const sectionIds = Array.from(navLinks).map((a) => a.getAttribute("href").slice(1));
+const kepalaSitus = document.getElementById("kepala-situs");
+const tautanNavigasi = document.querySelectorAll("[data-tautan-navigasi]");
+const idBagian = Array.from(tautanNavigasi).map((tautan) => tautan.getAttribute("href").slice(1));
 
-let scrollFrame = 0;
-function updateScrollState() {
-  scrollFrame = 0;
-  const scrolled = window.scrollY > 60;
-  header.classList.toggle("scrolled", scrolled);
+let bingkaiGulir = 0;
+function perbaruiStatusGulir() {
+  bingkaiGulir = 0;
+  const sudahDigulir = window.scrollY > 60;
+  kepalaSitus.classList.toggle("scrolled", sudahDigulir);
 
-  const viewHeight = window.innerHeight;
-  let current = sectionIds[0] || "";
-  for (const id of sectionIds) {
-    const el = document.getElementById(id);
-    if (el && el.getBoundingClientRect().top <= viewHeight * 0.4) {
-      current = id;
+  const tinggiTampilan = window.innerHeight;
+  let bagianAktif = idBagian[0] || "";
+  for (const idSaatIni of idBagian) {
+    const elemenBagian = document.getElementById(idSaatIni);
+    if (elemenBagian && elemenBagian.getBoundingClientRect().top <= tinggiTampilan * 0.4) {
+      bagianAktif = idSaatIni;
     }
   }
 
-  navLinks.forEach((a) => {
-    const active = a.getAttribute("href") === "#" + current;
-    a.classList.toggle("active", active);
+  tautanNavigasi.forEach((tautan) => {
+    const sedangAktif = tautan.getAttribute("href") === "#" + bagianAktif;
+    tautan.classList.toggle("active", sedangAktif);
   });
 }
 
-function onScroll() {
-  if (scrollFrame) return;
-  scrollFrame = requestAnimationFrame(updateScrollState);
+function saatDigulir() {
+  if (bingkaiGulir) return;
+  bingkaiGulir = requestAnimationFrame(perbaruiStatusGulir);
 }
 
-updateScrollState();
-window.addEventListener("scroll", onScroll, { passive: true });
-window.addEventListener("resize", onScroll);
+perbaruiStatusGulir();
+window.addEventListener("scroll", saatDigulir, { passive: true });
+window.addEventListener("resize", saatDigulir);
 
 // Reveal on scroll
-const revealEls = document.querySelectorAll("[data-reveal]");
+const elemenMunculSaatGulir = document.querySelectorAll("[data-muncul-saat-gulir]");
 if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
+  const pengamatKemunculan = new IntersectionObserver(
+    (daftarEntri) => {
+      daftarEntri.forEach((entri) => {
+        if (entri.isIntersecting) {
+          entri.target.classList.add("is-visible");
+          pengamatKemunculan.unobserve(entri.target);
         }
       });
     },
     { rootMargin: "0px 0px -12% 0px" }
   );
-  revealEls.forEach((el) => revealObserver.observe(el));
+  elemenMunculSaatGulir.forEach((elemen) => pengamatKemunculan.observe(elemen));
 } else {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
+  elemenMunculSaatGulir.forEach((elemen) => elemen.classList.add("is-visible"));
 }
 
 // Count up stats
-function prefersReducedMotion() {
+function preferensiGerakDikurangi() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function animateCount(el, target, { duration = 2000, from = 0, prefix = "", suffix = "" } = {}) {
-  let frame = 0;
-  const start = performance.now();
-  const gap = target - from;
-  const total = prefersReducedMotion() ? 400 : duration;
+function animasikanHitungan(elemen, sasaran, { duration = 2000, from = 0, prefix = "", suffix = "" } = {}) {
+  let bingkai = 0;
+  const waktuMulai = performance.now();
+  const selisih = sasaran - from;
+  const durasiTotal = preferensiGerakDikurangi() ? 400 : duration;
 
-  const tick = (now) => {
-    const progress = Math.min((now - start) / total, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const value = Math.round(from + eased * gap);
-    el.textContent = prefix + value + suffix;
-    if (progress < 1) frame = requestAnimationFrame(tick);
+  const langkahAnimasi = (waktuSekarang) => {
+    const progres = Math.min((waktuSekarang - waktuMulai) / durasiTotal, 1);
+    const progresHalus = 1 - Math.pow(1 - progres, 3);
+    const nilai = Math.round(from + progresHalus * selisih);
+    elemen.textContent = prefix + nilai + suffix;
+    if (progres < 1) bingkai = requestAnimationFrame(langkahAnimasi);
   };
 
-  frame = requestAnimationFrame(tick);
+  bingkai = requestAnimationFrame(langkahAnimasi);
 }
 
-const statNumbers = document.querySelectorAll("[data-count-target]");
+const angkaStatistik = document.querySelectorAll("[data-target-hitungan]");
 if ("IntersectionObserver" in window) {
-  const countObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = Number(el.dataset.countTarget || 0);
-        const from = Number(el.dataset.countFrom || 0);
-        const prefix = el.dataset.countPrefix || "";
-        const suffix = el.dataset.countSuffix || "";
-        animateCount(el, target, { from, prefix, suffix });
-        countObserver.unobserve(el);
+  const pengamatHitungan = new IntersectionObserver(
+    (daftarEntri) => {
+      daftarEntri.forEach((entri) => {
+        if (!entri.isIntersecting) return;
+        const elemen = entri.target;
+        const sasaran = Number(elemen.dataset.targetHitungan || 0);
+        const awal = Number(elemen.dataset.awalHitungan || 0);
+        const awalan = elemen.dataset.awalanHitungan || "";
+        const akhiran = elemen.dataset.akhiranHitungan || "";
+        animasikanHitungan(elemen, sasaran, { from: awal, prefix: awalan, suffix: akhiran });
+        pengamatHitungan.unobserve(elemen);
       });
     },
     { rootMargin: "0px 0px -15% 0px" }
   );
-  statNumbers.forEach((el) => countObserver.observe(el));
+  angkaStatistik.forEach((elemen) => pengamatHitungan.observe(elemen));
 } else {
-  statNumbers.forEach((el) => {
-    const target = Number(el.dataset.countTarget || 0);
-    const prefix = el.dataset.countPrefix || "";
-    const suffix = el.dataset.countSuffix || "";
-    el.textContent = prefix + target + suffix;
+  angkaStatistik.forEach((elemen) => {
+    const sasaran = Number(elemen.dataset.targetHitungan || 0);
+    const awalan = elemen.dataset.awalanHitungan || "";
+    const akhiran = elemen.dataset.akhiranHitungan || "";
+    elemen.textContent = awalan + sasaran + akhiran;
   });
 }
